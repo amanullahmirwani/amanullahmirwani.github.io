@@ -1,100 +1,114 @@
-<script>
-  function toggleFaq(index) {
-    const items = document.querySelectorAll(".faq-item");
+<style>
+/* GLOBAL STYLES */
+body {
+  scroll-behavior: smooth;
+}
 
-    items.forEach((item, i) => {
-      const content = item.querySelector(".faq-content");
-      const button = item.querySelector("button");
-      const icon = button.querySelector("span");
+/* HERO BUTTON */
+button:hover {
+  transform: scale(1.05);
+  transition: all 0.3s ease-in-out;
+}
 
-      if (i === index) {
-        const isOpen = !content.classList.contains("hidden");
-        content.classList.toggle("hidden", isOpen);
-        button.classList.toggle("bg-purple-900", !isOpen);
-        button.classList.toggle("text-white", !isOpen);
-        button.classList.toggle("bg-gray-100", isOpen);
-        button.classList.toggle("text-gray-900", isOpen);
-        icon.textContent = isOpen ? "+" : "−";
-      } else {
-        content.classList.add("hidden");
-        button.classList.remove("bg-purple-900", "text-white");
-        button.classList.add("bg-gray-100", "text-gray-900");
-        button.querySelector("span").textContent = "+";
-      }
-    });
-  }
-</script>
-.footer {
-  background: radial-gradient(circle at center, #6b2c5c, #000);
+/* SERVICE CARDS HOVER */
+.service-card:hover {
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* PORTFOLIO IMAGE */
+.portfolio-img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.portfolio-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* TESTIMONIAL CARD HOVER */
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  transition: all 0.3s ease;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* CONTACT FORM FOCUS */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #7c3a66; /* Tailwind purple */
+  box-shadow: 0 0 0 2px rgba(124, 58, 102, 0.3);
+}
+
+/* FOOTER LINKS HOVER */
+footer a:hover {
   color: #fff;
-  padding: 60px 80px 30px;
-  border-radius: 20px;
-  font-family: Arial, sans-serif;
-}
-
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 40px;
-}
-
-.footer-left h2 {
-  font-size: 42px;
-  line-height: 1.2;
-  margin-bottom: 20px;
-}
-
-.btn {
-  background: #fff;
-  color: #000;
-  padding: 12px 28px;
-  border: none;
-  border-radius: 30px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.footer-links h4,
-.footer-contact h4 {
-  margin-bottom: 15px;
-  font-size: 16px;
-}
-
-.footer-links ul {
-  list-style: none;
-  padding: 0;
-}
-
-.footer-links ul li {
-  margin-bottom: 8px;
-}
-
-.footer-links ul li a {
-  color: #fff;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.footer-links ul li a:hover {
   text-decoration: underline;
 }
 
-.footer-contact p {
-  font-size: 14px;
-  margin-bottom: 10px;
-  max-width: 280px;
+/* GRADIENT EFFECTS */
+.bg-gradient-purple {
+  background: linear-gradient(135deg, #6b21a8, #9333ea, #a78bfa);
 }
 
-.footer hr {
-  margin: 40px 0 20px;
-  border: none;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.2);
+/* CUSTOM CARD */
+.custom-card {
+  border-radius: 2rem;
+  overflow: hidden;
+  background-color: #1f2937;
+  padding: 2rem;
 }
 
-.footer-bottom {
-  text-align: center;
-  font-size: 14px;
-  opacity: 0.8;
+/* ANIMATIONS */
+.fade-in {
+  opacity: 0;
+  animation: fadeInAnimation 1s forwards;
 }
+@keyframes fadeInAnimation {
+  to { opacity: 1; }
+}
+
+/* FAQ TOGGLE */
+.faq-item {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.faq-item.open p {
+  display: block;
+}
+.faq-item p {
+  display: none;
+  margin-top: 1rem;
+  color: #d1d5db;
+}
+
+/* HERO IMAGE SHADOW */
+.hero-img {
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  border-radius: 1.5rem;
+}
+
+/* BUTTONS ALL */
+.btn-purple {
+  background-color: #7c3a66;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn-purple:hover {
+  background-color: #6a3156;
+  transform: scale(1.05);
+}
+
+/* SMALL RESPONSIVE ADJUSTMENTS */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 3rem;
+  }
+  .md\:flex {
+    flex-direction: column;
+  }
+}
+</style>
